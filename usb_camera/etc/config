@@ -1,0 +1,13 @@
+
+# Endpoints for implements interfaces
+Endpoints.CameraSimple = "tcp -p 10195"
+device = "/dev/video2"
+display = false
+compressed = true
+Ice.Warn.Connections = "0"
+Ice.Trace.Network = "0"
+Ice.Trace.Protocol = "0"
+Ice.MessageSizeMax = "20004800"
+Component.Debug.Verbose = true
+Period.Compute = 33
+Period.Emergency = 500

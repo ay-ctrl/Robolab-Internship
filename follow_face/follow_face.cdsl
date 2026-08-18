@@ -1,0 +1,14 @@
+import "FollowFace.idsl";
+import "EmotionalMotor.idsl";
+import "CameraSimple.idsl";
+
+Component follow_face
+{
+    Communications
+    {
+        implements FollowFace;
+        requires CameraSimple, EmotionalMotor;
+    };
+    language python;
+};
+

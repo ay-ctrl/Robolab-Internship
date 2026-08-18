@@ -1,0 +1,12 @@
+import "FollowFace.idsl";
+
+Component test_face_follow
+{
+    Communications
+    {
+        requires FollowFace;
+    };
+    language python;
+
+};
+

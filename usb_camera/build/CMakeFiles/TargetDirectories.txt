@@ -1,0 +1,16 @@
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/CMakeFiles/edit_cache.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/CMakeFiles/rebuild_cache.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/CMakeFiles/list_install_components.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/CMakeFiles/install.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/CMakeFiles/install/local.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/CMakeFiles/install/strip.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/ICES__home_robolab_robocomp_components_robocomp-robolab_components_hardware_camera_usb_camera_generated.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/ICE_CameraSimple_target.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/usb_camera.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/edit_cache.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/rebuild_cache.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/list_install_components.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/install.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/install/local.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/install/strip.dir
+/home/robolab/robocomp/components/robocomp-robolab/components/hardware/camera/usb_camera/build/generated/CMakeFiles/usb_camera_autogen.dir

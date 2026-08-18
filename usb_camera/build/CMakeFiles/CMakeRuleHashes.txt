@@ -1,0 +1,5 @@
+# Hashes of file build rules.
+f36a5744b8c9b5d5a1380a1473cb1d4c ../generated/CameraSimple.ice
+8d1d8c23db2a65886862461b7263fc5f generated/CMakeFiles/ICE_CameraSimple_target
+1d1995e742fec930987cc3acfdac257e generated/CMakeFiles/usb_camera_autogen
+8f7a64b0a466faa7a20bfc9c3fa8cdd6 generated/CameraSimple.cpp

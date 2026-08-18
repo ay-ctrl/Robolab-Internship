@@ -1,0 +1,9 @@
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/ICES__home_robolab_robocomp_components_robocomp-giraff_components_TTS.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/ICE_EmotionalMotor_target.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/ICE_Recorder_target.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/ICE_Speech_target.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/create_symlink.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/edit_cache.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/CMakeFiles/rebuild_cache.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/src/CMakeFiles/edit_cache.dir
+/home/robolab/robocomp/components/robocomp-giraff/components/TTS/build/src/CMakeFiles/rebuild_cache.dir
