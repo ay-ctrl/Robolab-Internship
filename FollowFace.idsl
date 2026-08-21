@@ -1,0 +1,7 @@
+module RoboCompFollowFace{
+
+  interface FollowFace
+	{   
+		void following(bool setFollow);
+	};
+};
