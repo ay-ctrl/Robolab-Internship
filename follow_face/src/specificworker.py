@@ -23,7 +23,6 @@ import os
 import time
 import cv2
 import numpy as np
-from ultralytics import YOLO
 
 from PySide6 import QtCore
 from PySide6.QtCore import QTimer
@@ -48,13 +47,11 @@ class SpecificWorker(GenericWorker):
         self.Period = configData["Period"]["Compute"]
 
         self.last_detection_time = 0
-        self.detection_interval = 0.1  # Detection interval in seconds
+        self.detection_interval = 0.1  
         
-        # State variable to enable/disable tracking dynamically
         self.is_following = False
 
-        # Load YOLO model
-        self.model = YOLO("yolov8n-face-lindevs.pt")
+        self.net = cv2.dnn.readNetFromONNX("yolov8n-face-lindevs.onnx")
 
         if startup_check:
             self.startup_check()
@@ -83,6 +80,75 @@ class SpecificWorker(GenericWorker):
         except Exception as e:
             console.print(f"[bold red]Image Conversion Error: {e}[/bold red]")
             return None
+            
+    def _detect_face(self, frame, conf_threshold=0.5):
+
+        img_h, img_w = frame.shape[:2]
+
+        # YOLOv8 input size
+        input_size = 640
+
+        # Resize
+        resized = cv2.resize(frame, (input_size, input_size))
+
+        # OpenCV blob
+        blob = cv2.dnn.blobFromImage(
+            resized,
+            scalefactor=1 / 255.0,
+            size=(input_size, input_size),
+            swapRB=True,
+            crop=False
+        )
+
+        self.net.setInput(blob)
+
+        # Run inference
+        output = self.net.forward()
+
+        # YOLOv8 output:
+        # (1, 5, 8400) for a single-class face model
+        predictions = output[0].transpose(1, 0)
+
+        best_detection = None
+        best_confidence = 0.0
+
+        scale_x = img_w / input_size
+        scale_y = img_h / input_size
+
+        for prediction in predictions:
+
+            # YOLO format:
+            # cx, cy, w, h, confidence
+            cx, cy, w, h = prediction[:4]
+
+            confidence = float(prediction[4])
+
+            if confidence < conf_threshold:
+                continue
+
+            # Convert center format to corner format
+            x1 = (cx - w / 2) * scale_x
+            y1 = (cy - h / 2) * scale_y
+            x2 = (cx + w / 2) * scale_x
+            y2 = (cy + h / 2) * scale_y
+
+            # Clamp coordinates
+            x1 = max(0, min(img_w - 1, x1))
+            y1 = max(0, min(img_h - 1, y1))
+            x2 = max(0, min(img_w - 1, x2))
+            y2 = max(0, min(img_h - 1, y2))
+
+            if confidence > best_confidence:
+                best_confidence = confidence
+                best_detection = (
+                    x1,
+                    y1,
+                    x2,
+                    y2,
+                    confidence
+                )
+
+        return best_detection
 
     @QtCore.Slot()
     def compute(self):
@@ -101,41 +167,48 @@ class SpecificWorker(GenericWorker):
 
                 if frame is not None:
                     img_h, img_w, _ = frame.shape
-                    results = self.model(frame, verbose=False)
 
                     face_found = False
 
-                    for r in results:
-                        boxes = r.boxes
-                        if len(boxes) > 0:
-                            # Select the first detected face
-                            box = boxes[0]
-                            x1, y1, x2, y2 = box.xyxy[0].cpu().numpy()
+                    detection = self._detect_face(frame)
 
-                            # Calculate center coordinates of bounding box
-                            center_x = (x1 + x2) / 2.0
-                            center_y = (y1 + y2) / 2.0
+                    if detection is not None:
 
-                            # Normalize pixel coordinates to [-1.0, 1.0] range
-                            norm_x = -(center_x - (img_w / 2.0)) / (img_w / 2.0)
-                            norm_y = (center_y - (img_h / 2.0)) / (img_h / 2.0)
+                        x1, y1, x2, y2, confidence = detection
 
-                            # Limit values to bounds
-                            norm_x = max(-1.0, min(1.0, norm_x))
-                            norm_y = max(-1.0, min(1.0, norm_y))
+                        # Calculate center coordinates
+                        center_x = (x1 + x2) / 2.0
+                        center_y = (y1 + y2) / 2.0
 
+                        # Normalize pixel coordinates to [-1.0, 1.0]
+                        norm_x = (center_x - (img_w / 2.0)) / (img_w / 2.0)
+                        norm_y = (center_y - (img_h / 2.0)) / (img_h / 2.0)
+
+                        # Limit values
+                        norm_x = max(-1.0, min(1.0, norm_x))
+                        norm_y = max(-1.0, min(1.0, norm_y))
+
+                        console.print(
+                            f"[bold green]"
+                            f"FollowFace: Face tracked "
+                            f"confidence={confidence:.2f}, "
+                            f"norm_x={norm_x:.2f}, "
+                            f"norm_y={norm_y:.2f}"
+                            f"[/bold green]"
+                        )
+
+                        # Move pupils
+                        try:
+                            self.emotionalmotor_proxy.pupposition(
+                                float(norm_x),
+                                float(norm_y)
+                            )
+                        except Exception as e:
                             console.print(
-                                f"[bold green]FollowFace: Face tracked at norm_x={norm_x:.2f}, norm_y={norm_y:.2f}[/bold green]"
+                                f"[bold red]Pupil Position Error: {e}[/bold red]"
                             )
 
-                            # Move pupils
-                            try:
-                                self.emotionalmotor_proxy.pupposition(float(norm_x), float(norm_y))
-                            except Exception as e:
-                                console.print(f"[bold red]Pupil Position Error: {e}[/bold red]")
-
-                            face_found = True
-                            break
+                        face_found = True
 
                     # Reset eyes to center if no face is detected
                     if not face_found:
@@ -162,12 +235,6 @@ class SpecificWorker(GenericWorker):
         self.is_following = bool(setFollow)
         console.print(f"[bold blue]FollowFace state updated: is_following = {self.is_following}[/bold blue]")
 
-        # Reset pupils to center when tracking is disabled
-        if not self.is_following:
-            try:
-                self.emotionalmotor_proxy.pupposition(0.0, 0.0)
-            except Exception as e:
-                console.print(f"[bold red]Reset Pupil Position Error: {e}[/bold red]")
 
 
     # ===================================================================
